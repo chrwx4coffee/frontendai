@@ -3,25 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --bg: #0d0f12;
-  --panel: #13161b;
-  --elev: #1a1e25;
-  --hover: #21262f;
-  --border: #252a33;
-  --text: #e5e7eb;
-  --muted: #8b949e;
-  --accent: #14b8a6;
+  --bg: #0b0e13;
+  --panel: #10141b;
+  --elev: #171c26;
+  --hover: #1f2733;
+  --border: #232b38;
+  --text: #e7ebf0;
+  --muted: #8b95a5;
+  --accent: #2dd4bf;
+  --glow: rgba(45, 212, 191, 0.14);
 }
 
 html.light {
-  --bg: #f5f6f8;
+  --bg: #f4f6f9;
   --panel: #ffffff;
-  --elev: #f0f2f5;
-  --hover: #e6e9ee;
-  --border: #dcdfe6;
-  --text: #181a1f;
-  --muted: #606773;
-  --accent: #0f766e;
+  --elev: #eef1f5;
+  --hover: #e4e8ee;
+  --border: #dbe0e8;
+  --text: #171c23;
+  --muted: #5c6675;
+  --accent: #0d9488;
+  --glow: rgba(13, 148, 136, 0.12);
 }
 
 * {
@@ -34,6 +36,10 @@ html, body, #root {
   font-size: 13px;
 }
 
+body {
+  background: var(--bg);
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -42,28 +48,124 @@ html, body, #root {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 148, 158, 0.28);
+  background: rgba(139, 148, 158, 0.25);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 148, 158, 0.48);
+  background: rgba(139, 148, 158, 0.45);
 }
 
+::selection {
+  background: rgba(45, 212, 191, 0.25);
+}
+
+/* ---------- Animations ---------- */
+@keyframes ws-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes ws-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ws-scale-in {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes ws-slide-right {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ws-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45); }
+  50%      { box-shadow: 0 0 0 4px rgba(45, 212, 191, 0); }
+}
+@keyframes ws-shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.anim-page   { animation: ws-fade-up 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-in     { animation: ws-fade-in 0.2s ease both; }
+.anim-pop    { animation: ws-scale-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-slide  { animation: ws-slide-right 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-dot    { animation: ws-pulse-dot 2.2s ease-in-out infinite; }
+.anim-stagger > * { animation: ws-fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.anim-stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.anim-stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.anim-stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.anim-stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.anim-stagger > *:nth-child(6) { animation-delay: 0.22s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-page, .anim-in, .anim-pop, .anim-slide, .anim-dot { animation: none; }
+}
+
+/* ---------- Components ---------- */
 .ws-btn {
-  @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-ws-border bg-ws-elev hover:bg-ws-hover text-ws-text text-xs font-medium transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-ws-border bg-ws-elev text-ws-text text-xs font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.ws-btn:not(:disabled):hover {
+  @apply bg-ws-hover border-ws-hover;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+.ws-btn:not(:disabled):active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
 .ws-btn-primary {
-  @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-teal-600 text-white text-xs font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.ws-btn-primary:not(:disabled):hover {
+  @apply bg-teal-500;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.42);
+}
+.ws-btn-primary:not(:disabled):active {
+  transform: translateY(0);
+}
+
 .ws-btn-danger {
-  @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-medium transition cursor-pointer;
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs font-medium cursor-pointer;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.ws-btn-danger:hover {
+  @apply bg-rose-500/20 border-rose-500/60;
+  transform: translateY(-1px);
+}
+.ws-btn-danger:active { transform: translateY(0); }
+
 .ws-input {
-  @apply rounded border border-ws-border bg-ws-bg text-ws-text px-2.5 py-1.5 text-xs outline-none focus:border-teal-500 placeholder:text-ws-muted;
+  @apply rounded-md border border-ws-border bg-ws-bg text-ws-text px-2.5 py-1.5 text-xs outline-none placeholder:text-ws-muted;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
+.ws-input:hover { border-color: var(--muted); }
+.ws-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+
 .ws-card {
-  @apply rounded border border-ws-border bg-ws-panel;
+  @apply rounded-lg border border-ws-border bg-ws-panel;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.ws-card-hover:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--glow);
+  transform: translateY(-2px);
+}
+
 .ws-badge {
-  @apply inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-medium border border-ws-border bg-ws-elev text-ws-muted;
+  @apply inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] font-medium border border-ws-border bg-ws-elev text-ws-muted;
+}
+
+select.ws-input, .ws-input option {
+  background: var(--panel);
+  color: var(--text);
 }
